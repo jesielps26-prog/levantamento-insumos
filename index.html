@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Analisador de Orçamento — Insumos por Fornecedor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-text">
+        <p class="eyebrow">Relação de material</p>
+        <h1>Analisador de Orçamento</h1>
+        <p id="obraInfo" class="obra-info">Importe o CSV do orçamento para gerar a relação de insumos.</p>
+      </div>
+      <div class="header-actions">
+        <label class="btn btn-primary file-btn">
+          Importar CSV
+          <input type="file" id="fileInput" accept=".csv,text/csv" hidden />
+        </label>
+        <button type="button" id="btnExport" class="btn btn-secondary" disabled>Exportar CSV</button>
+      </div>
+    </header>
+
+    <section id="dropZone" class="drop-zone" aria-label="Área de importação">
+      <p>Arraste o arquivo CSV aqui ou use <strong>Importar CSV</strong></p>
+      <p class="hint">Formato: planilha de orçamento com SUB ITEM, QTDE, COMPONENTES, FABRICANTE e QTDE do item (coluna H)</p>
+    </section>
+
+    <section id="kpiSection" class="kpi-grid hidden" aria-live="polite">
+      <article class="kpi-card">
+        <span class="kpi-label">Insumos distintos</span>
+        <strong id="kpiInsumos" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Qtd total de peças</span>
+        <strong id="kpiPecas" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Custo total</span>
+        <strong id="kpiCusto" class="kpi-value">R$ 0,00</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Fornecedores</span>
+        <strong id="kpiFornecedores" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Painéis / itens</span>
+        <strong id="kpiPaineis" class="kpi-value">0</strong>
+      </article>
+    </section>
+
+    <section id="toolbar" class="toolbar hidden">
+      <input type="search" id="searchInput" class="search" placeholder="Buscar código, descrição ou fornecedor…" />
+      <select id="filterFornecedor" class="select">
+        <option value="">Todos os fornecedores</option>
+      </select>
+      <select id="filterPainel" class="select">
+        <option value="">Todos os painéis</option>
+      </select>
+    </section>
+
+    <nav id="tabs" class="tabs hidden" role="tablist">
+      <button type="button" class="tab active" data-tab="fornecedor" role="tab" aria-selected="true">Por fornecedor</button>
+      <button type="button" class="tab" data-tab="consolidado" role="tab" aria-selected="false">Consolidado</button>
+      <button type="button" class="tab" data-tab="painel" role="tab" aria-selected="false">Por painel</button>
+    </nav>
+
+    <main id="mainContent" class="main hidden">
+      <div id="viewFornecedor" class="view" role="tabpanel"></div>
+      <div id="viewConsolidado" class="view hidden" role="tabpanel"></div>
+      <div id="viewPainel" class="view hidden" role="tabpanel"></div>
+    </main>
+
+    <p id="statusMsg" class="status" role="status"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
